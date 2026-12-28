@@ -15,6 +15,7 @@ omarchy plugin add https://github.com/ejh68/simple_notes_plugin.git --enable
 - Click the note icon in the bar (the number is the note count), or bind a key (see below).
 - Type a note and press Enter. It is appended as `[YYYY-MM-DD HH:MM] text`.
 - Down / Up walk through the notes (newest first). `d` or Delete removes the selected note, with no confirmation.
+- The copy button copies a note, without its timestamp, and closes the popup.
 - Up on the first note or Tab returns to the input. Esc closes.
 
 The file is the source of truth: edits made elsewhere show up automatically, and the list is only redrawn from a completed load of the file.
@@ -26,7 +27,7 @@ The file is the source of truth: edits made elsewhere show up automatically, and
 - Changes run one at a time, in order. A failed change shows an error in the popup and the typed text is kept.
 - Every other line is left exactly as it was, including blank lines. The popup shows the newest 1,000 notes; older ones stay in the file untouched.
 
-Changes are made with `sh`, `awk`, `mktemp`, `flock` and GNU `stat`/`chmod`/`mv`, which an Arch-based Omarchy install already has.
+Changes are made with `sh`, `awk`, `mktemp`, `flock` and GNU `stat`/`chmod`/`mv`, which an Arch-based Omarchy install already has. Copying uses `wl-copy`, which ships with Omarchy.
 
 ### Privacy and limits
 

@@ -113,6 +113,21 @@ BarWidget {
     return true
   }
 
+  // Copies the note without its "[date time] " prefix, over stdin like the rest.
+  function copyNote(line) {
+    copyProc.text = line.replace(/^\[[\d-]+ [\d:]+\] /, "")
+    copyProc.running = true
+    root.close()
+  }
+
+  Process {
+    id: copyProc
+    property string text: ""
+    command: ["sh", "-c", "IFS= read -r t; printf %s \"$t\" | wl-copy"]
+    stdinEnabled: true
+    onStarted: write(text + "\n")
+  }
+
   function enqueue(op) {
     var q = root.queue.slice()
     q.push(op)
@@ -313,7 +328,7 @@ BarWidget {
           Text {
             id: noteText
             anchors.left: parent.left
-            anchors.right: del.left
+            anchors.right: copy.left
             anchors.rightMargin: Style.space(6)
             anchors.verticalCenter: parent.verticalCenter
             textFormat: Text.PlainText
@@ -322,6 +337,16 @@ BarWidget {
             color: Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.body
+          }
+
+          WidgetButton {
+            id: copy
+            anchors.right: del.left
+            anchors.verticalCenter: parent.verticalCenter
+            bar: root.bar
+            text: "\u{F018F}"
+            tooltipText: strings.t("copy")
+            onPressed: function(mouseButton) { root.copyNote(row.line) }
           }
 
           WidgetButton {

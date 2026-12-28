@@ -2,6 +2,7 @@
   "tooltip": "Snelle notities",
   "placeholder": "Nieuwe notitie, Enter om op te slaan",
   "empty": "Geen notities",
+  "copy": "Notitie kopiëren",
   "delete": "Notitie verwijderen",
   "count": {
     "one": "%1 notitie",
